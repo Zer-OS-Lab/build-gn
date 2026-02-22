@@ -1,0 +1,18 @@
+toolchain("clang") {
+    cc = "/pkg/ATfE-21.1.1/bin/clang"
+    cxx = "/pkg/ATfE-21.1.1/bin/clang++"
+
+    tool("cc") {
+        depfile = "{{output}}.d"
+        command = "$cc -MMD -MF $depfile {{defines}} {{include_dirs}} {{cflags}} {{cflags_c}} -c {{source}} -o {{output}}"
+        depsformat = "gcc"
+        outputs = [ "{{target_out_dir}}/{{label_name}}/{{source_name_part}}.o" ]
+    }
+
+    tool("cxx") {
+        depfile = "{{output}}.d"
+        command = "$cxx -MMD -MF $depfile {{defines}} {{include_dirs}} {{cflags}} {{cflags_c}} -c {{source}} -o {{output}}"
+        depsformat = "gcc"
+        outputs = [ "{{target_out_dir}}/{{label_name}}/{{source_name_part}}.o" ]
+    }
+}

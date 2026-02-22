@@ -1,0 +1,1 @@
+set_default_toolchain("//build/toolchain/ATfE-21.1.1:clang")
